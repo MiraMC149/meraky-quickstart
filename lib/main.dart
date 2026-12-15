@@ -1,125 +1,207 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'package:meraky_session/app_routes.dart';
+import 'package:meraky_session/views/counter2_view.dart';
+import 'package:meraky_session/views/counter_view.dart';
+import 'package:meraky_session/views/home_view.dart';
+import 'package:meraky_session/views/lifecycle_view.dart';
+import 'package:meraky_session/views/listview_comparison_view.dart';
+import 'package:meraky_session/views/passing_data_view.dart';
+import 'package:meraky_session/views/red_to_yellow_view.dart';
+import 'package:meraky_session/views/routing_home_view.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  // ===========================================================================
+  // STEP 1 — TOGGLE LANGUAGE
+  // The app owns the current locale. Changing it rebuilds MaterialApp, which
+  // swaps the strings AND flips the text direction (LTR <-> RTL) for us.
+  // ===========================================================================
+  Locale _locale = const Locale('en');
+
+  void _setArabic(bool isArabic) {
+    setState(() => _locale = Locale(isArabic ? 'ar' : 'en'));
+  }
+
   @override
   Widget build(BuildContext context) {
+    bool isLoggedIn = false;
     return MaterialApp(
-      title: 'Flutter Demo',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+      locale: _locale,
+      // supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      // home: const HomeView(),
+      //  home: const CounterView(),pain
+      // home: const Counter2View(),
+      // home: const RedToYellowView(),
+      home: const RoutingHomeView(),
+
+      // Named routes: name -> screen. `home:` above is already the '/' route,
+      // so '/' must not be listed here too.
+      // routes: {
+      //   AppRoutes.listViewComparison: (context) =>
+      //       const ListViewComparisonView(),
+      //   AppRoutes.passingData: (context) => const PassingDataView(),
+      //   AppRoutes.argumentsDetail: (context) => const ArgumentsDetailView(),
+      // },
+      initialRoute: '/',
+      routes: {
+        "/": (context) => const CounterView(),
+        "/pass": (context) => const PassingDataView(),
+      },
+      onGenerateRoute: (settings) {
+        final requiredAuth = ['/patients', '/history'];
+        if (requiredAuth.contains(settings.name) && !isLoggedIn) {
+          return MaterialPageRoute(builder: ((context) => CounterView()));
+        }
+      },
+
+      //  LanguageScreen(
+      //   isArabic: _locale.languageCode == 'ar',
+      //   onLanguageChanged: _setArabic,
+      // ),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class LanguageScreen extends StatelessWidget {
+  const LanguageScreen({
+    super.key,
+    required this.isArabic,
+    required this.onLanguageChanged,
+  });
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  final bool isArabic;
+  final ValueChanged<bool> onLanguageChanged;
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+        title: Text(l10n.appTitle),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You pushed this: mira',
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            l10n.greetUser(isArabic ? 'ميرا' : 'Mira'),
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 16),
+
+          // STEP 1 (continued) — the switch that flips the whole app.
+          SwitchListTile(
+            title: Text(l10n.language),
+            subtitle: Text(isArabic ? l10n.arabic : 'English'),
+            value: isArabic,
+            onChanged: onLanguageChanged,
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  left: 48, top: 16, right: 16, bottom: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.paddingCardTitle,
+                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(l10n.paddingCardBody),
+                ],
+              ),
             ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          Card(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: 48,
+                top: 16,
+                end: 16,
+                bottom: 16,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.paddingCardTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Text(l10n.paddingCardBody),
+                ],
+              ),
             ),
-          ],
+          ),
+          const SizedBox(height: 24),
+
+          FilledButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const DetailsScreen()),
+            ),
+            // Icons.arrow_forward is marked "matchTextDirection", so it
+            // points left automatically in Arabic.
+            icon: const Icon(Icons.arrow_forward),
+            label: Text(l10n.openDetails),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DetailsScreen extends StatelessWidget {
+  const DetailsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      // =======================================================================
+      // STEP 4 — POINT AT THE MIRRORED BACK BUTTON
+      // We never wrote a back button. AppBar adds one, and because the app
+      // is in RTL it sits on the RIGHT and the arrow points RIGHT in Arabic.
+      // =======================================================================
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(l10n.detailsTitle),
+
+        // Wrong way to build a custom back button: a hard-coded image or a
+        // Transform that doesn't know about direction would NOT flip.
+        // Right way: use BackButton() or an icon with matchTextDirection.
+        // leading: const BackButton(),
+      ),
+      body: Padding(
+        padding: const EdgeInsetsDirectional.all(16),
+        child: Text(
+          l10n.detailsBody,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
