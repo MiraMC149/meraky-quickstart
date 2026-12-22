@@ -2,17 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'package:meraky_session/app_routes.dart';
+import 'package:meraky_session/controller/app_controllers.dart';
 import 'package:meraky_session/views/counter2_view.dart';
 import 'package:meraky_session/views/counter_view.dart';
+import 'package:meraky_session/views/crypto_list_view.dart';
 import 'package:meraky_session/views/home_view.dart';
 import 'package:meraky_session/views/lifecycle_view.dart';
 import 'package:meraky_session/views/listview_comparison_view.dart';
 import 'package:meraky_session/views/passing_data_view.dart';
 import 'package:meraky_session/views/red_to_yellow_view.dart';
+import 'package:meraky_session/views/riverpod_counter_view.dart';
+import 'package:meraky_session/views/riverpod_crypto_view.dart';
 import 'package:meraky_session/views/routing_home_view.dart';
+import 'package:meraky_session/views/watch_read_select_view.dart';
 
 void main() {
-  runApp(const MyApp());
+  // Makes the Riverpod providers in appContainer available to every widget.
+  runApp(
+    UncontrolledProviderScope(container: appContainer, child: const MyApp()),
+  );
 }
 
 class MyApp extends StatefulWidget {
@@ -48,6 +56,7 @@ class _MyAppState extends State<MyApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -56,7 +65,10 @@ class _MyAppState extends State<MyApp> {
       //  home: const CounterView(),pain
       // home: const Counter2View(),
       // home: const RedToYellowView(),
-      home: const RoutingHomeView(),
+      // home: const RoutingHomeView(),
+      // home: const RiverpodCounterView(),
+      home: const RiverpodCryptoView(),
+      // home: const CryptoListView(),
 
       // Named routes: name -> screen. `home:` above is already the '/' route,
       // so '/' must not be listed here too.
@@ -68,8 +80,12 @@ class _MyAppState extends State<MyApp> {
       // },
       initialRoute: '/',
       routes: {
-        "/": (context) => const CounterView(),
         "/pass": (context) => const PassingDataView(),
+        AppRoutes.cryptoList: (context) => const CryptoListView(),
+        AppRoutes.cryptoDetail: (context) => const CryptoDetailView(),
+        AppRoutes.riverpodCounter: (context) => const RiverpodCounterView(),
+        AppRoutes.riverpodCrypto: (context) => const RiverpodCryptoView(),
+        AppRoutes.watchReadSelect: (context) => const WatchReadSelectView(),
       },
       onGenerateRoute: (settings) {
         final requiredAuth = ['/patients', '/history'];

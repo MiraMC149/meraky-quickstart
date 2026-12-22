@@ -51,6 +51,33 @@ class RoutingHomeView extends StatelessWidget {
               },
               child: const Text('Passing Data (constructor vs arguments)'),
             ),
+            const SizedBox(height: 16),
+
+            // 4) Opens a list where each tile sends its item to a detail screen.
+            FilledButton(
+              onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.cryptoList);
+              },
+              child: const Text('Crypto List'),
+            ),
+            const SizedBox(height: 16),
+
+            // 5) Opens the counter whose state lives in a Riverpod provider.
+            FilledButton(
+              onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.riverpodCounter);
+              },
+              child: const Text('Counter (Riverpod)'),
+            ),
+            const SizedBox(height: 16),
+
+            // 6) Crypto list with favorites; a tile opens watch / read / select.
+            FilledButton(
+              onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.riverpodCrypto);
+              },
+              child: const Text('Crypto Favorites (Riverpod)'),
+            ),
           ],
         ),
       ),

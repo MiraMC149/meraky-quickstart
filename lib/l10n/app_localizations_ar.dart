@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for Arabic (`ar`).
 class AppLocalizationsAr extends AppLocalizations {
@@ -25,7 +29,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paddingCardTitle => 'اختبار المسافة';
 
   @override
-  String get paddingCardBody => 'يجب أن تحتوي هذه البطاقة على مسافة إضافية في بداية السطر، أيًا كان ذلك الجانب.';
+  String get paddingCardBody =>
+      'يجب أن تحتوي هذه البطاقة على مسافة إضافية في بداية السطر، أيًا كان ذلك الجانب.';
 
   @override
   String get openDetails => 'افتح شاشة التفاصيل';
@@ -34,5 +39,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailsTitle => 'التفاصيل';
 
   @override
-  String get detailsBody => 'انظر إلى سهم الرجوع في الشريط العلوي. ينقلب تلقائيًا في العربية.';
+  String get detailsBody =>
+      'انظر إلى سهم الرجوع في الشريط العلوي. ينقلب تلقائيًا في العربية.';
 }

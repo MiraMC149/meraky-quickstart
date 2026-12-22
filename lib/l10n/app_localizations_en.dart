@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
@@ -25,7 +29,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paddingCardTitle => 'Padding test';
 
   @override
-  String get paddingCardBody => 'This card should have extra space at the start of the line, whichever side that is.';
+  String get paddingCardBody =>
+      'This card should have extra space at the start of the line, whichever side that is.';
 
   @override
   String get openDetails => 'Open details screen';
@@ -34,5 +39,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailsTitle => 'Details';
 
   @override
-  String get detailsBody => 'Look at the back arrow in the top bar. It flips automatically in Arabic.';
+  String get detailsBody =>
+      'Look at the back arrow in the top bar. It flips automatically in Arabic.';
 }

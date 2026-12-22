@@ -5,4 +5,9 @@ class AppRoutes {
   static const listViewComparison = '/listview-comparison';
   static const passingData = '/passing-data';
   static const argumentsDetail = '/arguments-detail';
+  static const cryptoList = '/crypto-list';
+  static const cryptoDetail = '/crypto-detail';
+  static const riverpodCounter = '/riverpod-counter';
+  static const riverpodCrypto = '/riverpod-crypto';
+  static const watchReadSelect = '/watch-read-select';
 }
